@@ -4,8 +4,8 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{re
 
 // The glossary is a page like any other, placed first in Basics.
 const terms={id:'glossary',title:'Key terms',part:'Basics',group:'Terminology',ids:[],html:
-  '<p>Every basic term in one place, in the primer\'s own words. Select a term to read the full explanation.</p><p><input id="filter" type="search" placeholder="Filter terms" aria-label="Filter terms"></p>'+
-  TERMS.map((g,i)=>`<div class="tg"><h2 id="terms-${i}">${esc(g.group)}</h2><dl>${g.terms.map(([t,a,d])=>`<div class="term"><dt><a href="#${a}">${esc(t)}</a></dt><dd>${esc(d)}</dd></div>`).join('')}</dl></div>`).join('')};
+  '<p>Open a term to see its definition and any extra notes. Follow the topic link for a full explanation.</p><p><input id="filter" type="search" placeholder="Filter terms" aria-label="Filter terms"></p>'+
+  TERMS.map((g,i)=>`<div class="tg"><h2 id="terms-${i}">${esc(g.group)}</h2><div class="term-list">${g.terms.map(([t,a,d,more])=>`<details class="term"><summary>${esc(t)}</summary><div class="term-body"><p>${esc(d)}</p>${more?`<p>${esc(more)}</p>`:''}<a href="#${a}">Read full explanation</a></div></details>`).join('')}</div></div>`).join('')};
 const all=[terms,...PAGES], byId={}, where={};
 all.forEach(p=>{byId[p.id]=p;p.ids.forEach(i=>where[i]??=p.id)});
 let done=new Set(store.get('sdp-done',[])), now=null;

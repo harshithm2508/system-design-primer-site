@@ -16,43 +16,62 @@ The home page traces a request through the layers of a system. Search covers eve
 
 ## Files
 
-| File | Purpose |
-|---|---|
-| `index.html` | Page shell and home page |
-| `style.css` | Black theme and layout |
-| `app.js` | Navigation, search, progress and flashcards |
-| `content.js` | Every page and glossary term, generated from the primer |
-| `cards.js` | Flashcards, generated from the primer's Anki decks |
-| `images/` | Diagrams |
+| File             | Purpose                                            |
+| ---------------- | -------------------------------------------------- |
+| `index.html`     | Page shell and home page                           |
+| `style.css`      | Black theme and layout                             |
+| `app.js`         | Navigation, search, progress and flashcards        |
+| `content.js`     | Initializes the page and glossary data             |
+| `content/pages/` | Topic pages organized by part and section          |
+| `content/terms/` | Glossary terms organized by category               |
+| `cards.js`       | Flashcards, generated from the primer's Anki decks |
+| `images/`        | Diagrams                                           |
 
 ## How to edit the content
 
 There is no build step. Change a file, save it, and reload `index.html` in your browser.
 
-| To change | Go to |
-|---|---|
-| Text on a topic or solution page | `content.js`, the `window.PAGES` list (one page per line) |
-| Key terms definitions | `content.js`, the `window.TERMS` list near the end (one line per group of terms) |
-| Flashcards | `cards.js` |
-| Main heading on the home page | `index.html`, the `<h1>` |
-| Request steps on the home page | `app.js`, `start` and `ROUTES` |
-| Section descriptions on the home page | `app.js`, `ABOUT` |
-| Colors and fonts | `style.css` |
-| Diagrams | `images/` (keep the same file name when you replace one) |
+| To change                             | Go to                                                    |
+| ------------------------------------- | -------------------------------------------------------- |
+| Text on a topic or solution page      | `content/pages/`, organized by part and section          |
+| Key terms definitions                 | `content/terms/`, one file per category                  |
+| Flashcards                            | `cards.js`                                               |
+| Main heading on the home page         | `index.html`, the `<h1>`                                 |
+| Request steps on the home page        | `app.js`, `start` and `ROUTES`                           |
+| Section descriptions on the home page | `app.js`, `ABOUT`                                        |
+| Colors and fonts                      | `style.css`                                              |
+| Diagrams                              | `images/` (keep the same file name when you replace one) |
 
 ### Change some text
 
-1. Open the folder in VS Code and open `content.js`. The lines are very long, so press **Alt+Z** to wrap them.
+1. Open the folder in VS Code and choose a file under `content/pages/` or `content/terms/` for the section you want to edit.
 2. Press **Ctrl+F** and search for a few words of the text you want to change.
 3. Edit the words, save, and reload `index.html`.
 
 A definition looks like this:
 
 ```js
-["Throughput","latency-vs-throughput","Throughput is the number of such actions or results per unit of time."]
+[
+  "Throughput",
+  "latency-vs-throughput",
+  "Throughput is the number of such actions or results per unit of time.",
+];
 ```
 
-The first part is the term, the second is the page or section it links to, and the third is the definition. Usually only the third needs to change.
+The first part is the term, the second is the page or section it links to, and the third is the definition. Usually only the third needs to change. Topic-page text is in that page's `html` array in its section file; each string is one line of HTML, joined together when the site loads.
+
+Each term opens as a dropdown on the Key terms page. To include extra notes in the dropdown, add a fourth string:
+
+```js
+[
+  "Throughput",
+  "latency-vs-throughput",
+  "Throughput is the number of such actions or results per unit of time.",
+  "Extra notes about throughput go here.",
+];
+```
+
+The fourth part is optional; terms without it still show their definition and a link to the full topic page.
 
 ### What to watch for
 
