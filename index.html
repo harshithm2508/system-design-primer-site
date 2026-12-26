@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System design primer</title>
+<meta name="claude:search" content="A study site for learning system design, built from the open source System Design Primer. Browse a glossary of basic terms and pages on DNS, caching, databases and more, then practise with worked interview solutions, flashcards and reference numbers. Black throughout, with a coloured layer diagram that traces a request, a sidebar of dropdowns, search and progress ticks. Also a course, handbook or interview prep guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@400;600&family=Red+Hat+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header>
+  <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <a class="brand" href="#home">System design primer</a>
+  <div class="find">
+    <input id="q" type="search" placeholder="Search every page" aria-label="Search every page" autocomplete="off">
+    <div id="hits" hidden></div>
+  </div>
+</header>
+<nav id="nav" aria-label="All pages"></nav>
+<main id="main" tabindex="-1">
+  <div id="home">
+    <section class="hero">
+      <div class="lead">
+        <h1>Learn system design, one layer at a time</h1>
+        <p>Pick a request and follow it through the layers of a large system. Select any part to read about it.</p>
+        <div class="tabs" id="routes" role="group" aria-label="Request to follow"></div>
+        <ol id="steps"></ol>
+      </div>
+      <div class="stack-pic" id="pic"></div>
+    </section>
+    <section class="parts" id="parts"></section>
+  </div>
+  <article id="page" hidden></article>
+</main>
+<aside id="toc" aria-label="On this page"></aside>
+<footer>
+  <p>All content is from <a href="https://github.com/donnemartin/system-design-primer">The System Design Primer</a> by Donne Martin, licensed under <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. It has been reorganized into pages; the text is unchanged.</p>
+</footer>
+<dialog id="zoom" aria-label="Enlarged diagram"><button id="unzoom">Close</button><div class="scroll"><img alt="" id="big"></div></dialog>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
